@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retorno aos treinos | Painel</title>
+<link rel="stylesheet" href="painel.css">
+<script src="grafico.js" defer></script><script src="painel.js" defer></script>
+</head>
+<body>
+<header><div class="frame">
+<p class="eyebrow">ESTATÍSTICA APLICADA · GRUPO 8</p><h1>Retorno aos treinos</h1><p>Explore o tempo até o retorno por tipo de lesão com Kaplan–Meier.</p>
+</div></header>
+<main class="frame">
+<nav aria-label="Etapas da demonstração">
+<button data-step="0">1. Base</button><button data-step="1">2. Curvas</button><button data-step="2">3. Probabilidade</button><button data-step="3">4. Alertas</button>
+</nav>
+<p class="sr" id="live" role="status"></p>
+<section id="base" class="step"><h2>Quem foi acompanhado?</h2>
+<p>Carregue a base simulada ou abra um arquivo CSV ou JSON.</p>
+<div id="kpis" class="metrics"><div><strong id="total">–</strong>Atletas</div><div><strong id="eventos">–</strong>Retornos observados</div><div><strong id="censuras">–</strong>Censuras</div></div>
+<p id="situacoes"></p><p class="muted" id="fonte"></p>
+<div class="actions"><label for="arquivo">Carregar arquivo</label><input id="arquivo" type="file" accept=".csv,.json"><button id="upload">Carregar</button><button class="outline" id="reset">Restaurar exemplo</button><a href="/api/modelo" download>Baixar CSV de exemplo</a></div>
+<p class="feedback" id="msg-base" role="status"></p>
+</section>
+<section id="curvas" class="step" hidden><h2>Como o afastamento muda com o tempo?</h2>
+<p>O gráfico mostra a porcentagem estimada que segue afastada. Selecione os tipos para comparar.</p>
+<div class="actions"><button id="comparar" class="outline">Comparar muscular e ligamento</button><label><input id="intervalo" type="checkbox" checked> Mostrar IC 95%</label><label><input id="marcas" type="checkbox" checked> Mostrar censuras</label></div>
+<div id="legenda" class="legend"></div>
+<div id="curva" class="chart"></div>
+<p class="muted">O sinal + indica censura. A linha de 50% ajuda a localizar a mediana. Cada curva vai até o último dia observado no grupo.</p>
+</section>
+<section id="probabilidade" class="step" hidden><h2>Qual é a chance de retorno até o dia escolhido?</h2>
+<div class="prob-layout"><div><div class="actions"><label for="tipo">Tipo de lesão</label><select id="tipo"></select><button id="fratura" class="outline">Fratura · dia 120</button></div>
+<div class="actions days"><label for="dia-number">Dia</label><input id="dia-number" type="number" min="0" value="120"><input id="dia" type="range" min="0" value="120" aria-label="Dia do afastamento"></div>
+<p id="mediana" class="muted"></p></div>
+<div class="result"><strong id="chance">–</strong><p id="leitura"></p><p id="ic" class="muted"></p></div></div>
+</section>
+<section id="alertas" class="step" hidden><h2>Quem passou da mediana da lesão?</h2>
+<p>O painel sinaliza atletas com afastamento atual confirmado. A regra serve para priorizar a revisão do acompanhamento.</p>
+<form id="cadastro">
+<div class="actions"><button type="button" id="preencher" class="outline">Preencher caso de demonstração</button></div>
+<div class="fields">
+<label>ID do atleta <input id="id" required placeholder="A301"></label>
+<label>Tipo de lesão <input id="lesao" required list="tipos" placeholder="Muscular"></label><datalist id="tipos"></datalist>
+<label>Dias observados <input id="tempo" required type="number" min="1" step="1" placeholder="45"></label>
+<label>Situação <select id="estado"><option value="em_acompanhamento">Ainda afastado</option><option value="retorno">Retornou</option><option value="saiu_da_base">Saiu da base</option></select></label>
+<button id="adicionar">Adicionar atleta</button>
+</div><p class="feedback" id="msg-cadastro" role="status"></p>
+</form>
+<div class="table-wrap"><table><thead><tr><th scope="col">Atleta</th><th scope="col">Lesão</th><th scope="col">Afastamento</th><th scope="col">Mediana</th><th scope="col">Acima da mediana</th><th scope="col">Sinal do painel</th></tr></thead><tbody id="lista"></tbody></table></div>
+<p class="muted">Quando S(t) fica abaixo de 10%, o painel destaca a revisão como prioritária. Casos com situação desconhecida ou mediana indisponível ficam fora da lista.</p>
+</section>
+<div class="actions pager"><button id="anterior" class="outline">Voltar</button><button id="proximo">Próxima etapa →</button></div>
+</main>
+<footer class="frame">Walter e Guilherme Bispo · Base de exemplo simulada</footer>
+</body>
+</html>
+
